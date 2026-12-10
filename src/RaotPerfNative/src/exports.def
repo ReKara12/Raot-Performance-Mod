@@ -1,0 +1,9 @@
+LIBRARY RaotPerfNative
+EXPORTS
+    RaotPerf_GetGameHwnd
+    RaotPerf_HookWndProc
+    RaotPerf_SetMsgFilter
+    RaotPerf_SetInputMerge
+    RaotPerf_ThrottleUpdate
+    RaotPerf_SetThrottle
+    RaotPerf_FrameTick
