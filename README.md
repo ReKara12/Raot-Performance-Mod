@@ -21,10 +21,18 @@ Not affiliated with the RAOT team.
 
 ## Install
 
-Download the release zip, close RAOT, run `Install.bat` and pick the folder that contains `raot.exe`.
-Start the game with `Play_RAOT_PerfFix.bat`. To remove it, run `RaotPerf\Uninstall.bat` in the game folder.
+1. Close RAOT.
+2. Click **Code → Download ZIP** on this page.
+3. Extract the zip to a new folder (not into the game folder).
+4. Run `Install.bat` from that folder and pick the folder that contains `raot.exe`.
+   If the game is in Program Files, right-click `Install.bat` → Run as administrator.
+
+Start the game with `Play_RAOT_PerfFix.bat` in the game folder (or the desktop shortcut).
+The first launch needs internet and takes a few minutes.
+To remove it, run `RaotPerf\Uninstall.bat` in the game folder. Türkçe rehber: `BENIOKU.txt`
 
 Settings are in `UserData\MelonPreferences.cfg` under `[RaotPerf]` and `[RaotMerge]`.
+Example: `RawInputMergeHz = 0` turns mouse merging off.
 
 ## Building
 
@@ -37,6 +45,5 @@ Settings are in `UserData\MelonPreferences.cfg` under `[RaotPerf]` and `[RaotMer
   cmake -S src/RaotPerfNative -B build -A x64
   cmake --build build --config Release
   ```
-- `installer/`: install and uninstall scripts used in the release package
-
-The `.rmerge` map data used by RaotMerge is shipped in the release package.
+- `Install.bat`, `scripts/`, `files/`: the installer and the files it copies into the game folder
+  (MelonLoader 0.5.7, the mods and the `.rmerge` map data). See `THIRD_PARTY_NOTICES.txt`.

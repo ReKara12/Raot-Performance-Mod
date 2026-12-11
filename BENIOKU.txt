@@ -1,0 +1,57 @@
+RAOT Performance Fix v0.7.0 (DirectX 11) - Turkce rehber
+=======================================================
+
+RAOT v2.086'yi DirectX 11'de daha akici calistiran resmi olmayan modlar.
+
+ICINDEKILER
+-----------
+RaotPerf
+* Oynarken gereksiz fare/imlec mesajlarini filtreler.
+* Ham fare mesajlarini birlestirir (oyuna en fazla 500/sn, hareket kaybolmaz).
+  NoMouseMerge paketinde kapali.
+* Arayuz olcekleyicisini oynarken 16 karede bir calistirir.
+* Oynarken kamera fare isinlarini kapatir.
+* 64 MB doku yukleme tamponu kullanir.
+* Ag kontrol araligini 15 ms'den 5 ms'ye indirir (daha dusuk ping).
+* Unity graphics jobs'u acar (raot_Data\boot.config'a tek satir).
+* F8: FPS ve acik optimizasyonlar.
+
+RaotMerge
+* City, UtgardCastle, ForestTraining, Slums ve CrystalCave'de binlerce kucuk
+  meshi birlestirir. Goruntu ayni, cizim cok daha hizli.
+
+Oyun mantigi ve aga giden veri degismez; normal oyuncularla oynanir.
+
+KURULUM
+-------
+1. Oyunu kapatin.
+2. Zip'i cikarin, Install.bat'a cift tiklayin.
+3. Sorulursa raot.exe'nin oldugu klasoru secin.
+   (Program Files: sag tik -> Yonetici olarak calistir.)
+
+Eski RAOT Performance Fix (v0.6.x) otomatik degistirilir.
+
+OYNAMAK
+-------
+Oyun klasorundeki Play_RAOT_PerfFix.bat ya da masaustu kisayolu.
+Ilk acilis internet ister ve birkac dakika surer.
+
+Calistigini gormek icin MelonLoader\Latest.log'da su satirlar olmali:
+  [RaotPerf] Window message hook: 1
+  [RaotMerge] City: ... renderers -> ... merged   (harita yuklenince)
+
+AYARLAR
+-------
+UserData\MelonPreferences.cfg, [RaotPerf] ve [RaotMerge] bolumleri.
+Ornek: RawInputMergeHz = 0 fare birlestirmeyi kapatir, NetworkUpdateMs = 15
+oyunun ag ayarina doner, [RaotMerge] Enabled = false birlestirmeyi kapatir.
+
+KALDIRMA
+--------
+Oyun klasorundeki RaotPerf\Uninstall.bat. Orijinal dosyalari geri yukler.
+
+SORUNLAR
+--------
+* Goruntu bozulmasi: raot_Data\boot.config'dan gfx-enable-gfx-jobs=1 satirini silin.
+* Fare farkli geliyorsa: RawInputMergeHz = 0 ya da NoMouseMerge paketi.
+* Bildirirken MelonLoader\Latest.log dosyasini gonderin.

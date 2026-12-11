@@ -1,0 +1,25 @@
+Third-party software
+====================
+
+This package bundles the component below unmodified. It is covered by its owner's
+license.
+
+MelonLoader 0.5.7
+  Files:   files\version.dll, files\MelonLoader\
+  Source:  https://github.com/LavaGang/MelonLoader
+  License: Apache License 2.0
+           files\MelonLoader\Documentation\LICENSE.md
+           files\MelonLoader\Documentation\NOTICE.txt
+
+Downloaded by MelonLoader on first launch (not bundled)
+  On the first launch, MelonLoader downloads the tools it uses to prepare the game
+  from their official sources: Cpp2IL, Il2CppAssemblyUnhollower and the Unity
+  runtime libraries for Unity 2019.4.37. Each comes with its own license.
+
+This project's own code
+  files\Mods\RaotPerf.dll, files\RaotPerfNative.dll, files\Mods\RaotMerge.dll and
+  files\Mods\RaotMerge\*.rmerge, the .bat and .ps1 scripts.
+  The source code is in the src folder.
+
+RAOT is the property of its developers. This mod is not affiliated with or endorsed
+by them.
