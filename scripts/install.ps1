@@ -8,7 +8,7 @@ param(
     [int]$GraphicsJobs = 1
 )
 $ErrorActionPreference = 'Stop'
-$Version = '0.7.0'
+$Version = '0.7.1'
 $PkgRoot = Split-Path -Parent $PSScriptRoot
 $Payload = Join-Path $PkgRoot 'files'
 $ModFiles = @('Mods\RaotPerf.dll', 'RaotPerfNative.dll', 'Mods\RaotMerge.dll', 'Mods\RaotMerge\City.rmerge', 'Mods\RaotMerge\CrystalCave.rmerge', 'Mods\RaotMerge\ForestTraining.rmerge', 'Mods\RaotMerge\Slums.rmerge', 'Mods\RaotMerge\UtgardCastle.rmerge', 'Play_RAOT_PerfFix.bat', 'RaotPerf\Uninstall.bat', 'RaotPerf\uninstall.ps1')

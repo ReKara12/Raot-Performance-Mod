@@ -5,7 +5,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[assembly: MelonInfo(typeof(RaotPerf.Mod), "RaotPerf", "0.7.0", "RaotPerf")]
+[assembly: MelonInfo(typeof(RaotPerf.Mod), "RaotPerf", "0.7.1", "RaotPerf")]
 [assembly: MelonGame("RoarkInc", "raot")]
 
 namespace RaotPerf
@@ -29,6 +29,8 @@ namespace RaotPerf
 		private readonly bool selfTest = Array.IndexOf(Environment.GetCommandLineArgs(), "-raotperf-selftest") >= 0;
 
 		private float selfTestAt = -1f;
+
+		private string lastUpdateError;
 
 		// native
 		private bool nativeTried, windowHooked;
@@ -142,7 +144,12 @@ namespace RaotPerf
 			}
 			catch (Exception e)
 			{
-				LoggerInstance.Error("OnUpdate: " + e.Message);
+				// Logged once per message so a repeating error can't flood the console.
+				if (lastUpdateError != e.Message)
+				{
+					lastUpdateError = e.Message;
+					LoggerInstance.Error("OnUpdate: " + e.Message + "\n" + e.StackTrace);
+				}
 			}
 			if (selfTestAt > 0f && now >= selfTestAt)
 			{
@@ -218,10 +225,24 @@ namespace RaotPerf
 			{
 				return;
 			}
-			foreach (Camera c in Camera.allCameras)
+			// Reading the camera list itself can throw while a camera is being destroyed, so it is guarded too.
+			UnhollowerBaseLib.Il2CppReferenceArray<Camera> cams;
+			int count;
+			try
+			{
+				cams = Camera.allCameras;
+				count = cams?.Length ?? 0;
+			}
+			catch (Exception e)
+			{
+				WarnEventMask(e);
+				return;
+			}
+			for (int i = 0; i < count; i++)
 			{
 				try
 				{
+					Camera c = cams[i];
 					if (c == null || c.WasCollected)
 					{
 						continue;
@@ -243,11 +264,7 @@ namespace RaotPerf
 				catch (Exception e)
 				{
 					// cameras destroyed during a map change or respawn
-					if (!eventMaskWarned)
-					{
-						eventMaskWarned = true;
-						LoggerInstance.Warning("Camera mouse raycasts: " + e.Message);
-					}
+					WarnEventMask(e);
 				}
 			}
 			if (!off)
@@ -255,6 +272,15 @@ namespace RaotPerf
 				savedEventMasks.Clear();
 			}
 			eventMasksOff = off;
+		}
+
+		private void WarnEventMask(Exception e)
+		{
+			if (!eventMaskWarned)
+			{
+				eventMaskWarned = true;
+				LoggerInstance.Warning("Camera mouse raycasts: " + e.Message);
+			}
 		}
 
 		// The network thread sleeps NetworkUpdateMs between polls (the game uses 15). Local timing only.
