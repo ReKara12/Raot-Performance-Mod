@@ -34,6 +34,12 @@ To remove it, run `RaotPerf\Uninstall.bat` in the game folder. Türkçe rehber: 
 Settings are in `UserData\MelonPreferences.cfg` under `[RaotPerf]` and `[RaotMerge]`.
 Example: `RawInputMergeHz = 0` turns mouse merging off.
 
+## Linux fork
+
+This mod is Windows only. For Linux, check out the Linux fork
+[alessiodev-it/Raot-Performance-Mod](https://github.com/alessiodev-it/Raot-Performance-Mod),
+a Linux port that runs on BepInEx 6 and uses the same merge data.
+
 ## Building
 
 - `src/RaotPerf`, `src/RaotMerge`: C# (.NET Framework 4.7.2), references the game's MelonLoader 0.5.7 assemblies
