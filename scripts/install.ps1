@@ -89,6 +89,20 @@ if (-not $Game) {
     Finish 1
 }
 Say "Game folder: $Game" 'White'
+
+# --- MelonLoader 0.5.7 can't start from a path with non-English letters (e.g. Masaüstü):
+#     it stops with "String conversion error: Illegal byte sequence" ---
+$bad = ($Game.ToCharArray() | Where-Object { [int]$_ -gt 127 } | Select-Object -Unique) -join ' '
+if ($bad) {
+    Say "The game folder path has letters MelonLoader can't handle: $bad" 'Red'
+    Say 'Move the raot folder to a path with only English letters, outside OneDrive (for example C:\Games\raot),'
+    Say 'then run Install.bat again.'
+    Finish 1
+}
+if ($Game -match '\\OneDrive') {
+    Say 'Warning: the game is in a OneDrive folder. OneDrive can lock or remove mod files while it syncs.' 'Yellow'
+    Say 'If the game has problems, move the raot folder outside OneDrive (for example C:\Games\raot).' 'Yellow'
+}
 Set-Location -LiteralPath $Game
 
 # --- game version (built and tested for RAOT on Unity 2019.4) ---

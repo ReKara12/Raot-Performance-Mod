@@ -29,7 +29,7 @@ Not affiliated with the RAOT team.
 
 Start the game with `Play_RAOT_PerfFix.bat` in the game folder (or the desktop shortcut).
 The first launch needs internet and takes a few minutes.
-To remove it, run `RaotPerf\Uninstall.bat` in the game folder. Türkçe rehber: `BENIOKU.txt`
+To remove it, run `RaotPerf\Uninstall.bat` in the game folder.
 
 Settings are in `UserData\MelonPreferences.cfg` under `[RaotPerf]` and `[RaotMerge]`.
 Example: `RawInputMergeHz = 0` turns mouse merging off.
